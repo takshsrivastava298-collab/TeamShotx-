@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamShotx - AI Corporate Headshots for Teams</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0A1628;color:white}
+.top{text-align:center;padding:50px 20px}
+.top h1{font-size:38px;line-height:1.2}
+.top h1 span{color:#D4AF37}
+.top p{margin:18px 0;color:#cbd5e1;font-size:17px}
+.btn{display:inline-block;background:#D4AF37;color:#0A1628;padding:14px 28px;border-radius:30px;font-weight:bold;text-decoration:none;margin:8px}
+.btn2{background:white;color:#0A1628}
+.box{background:white;color:#0A1628;border-radius:20px;padding:25px;margin:20px}
+.box h2{margin-bottom:10px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+.pricing{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;padding:20px}
+.card{background:white;color:#0A1628;border-radius:20px;padding:25px;width:300px;text-align:center}
+.card h3{font-size:22px}
+.card .price{font-size:36px;font-weight:bold;margin:12px 0}
+.card p{color:#555;margin:6px 0}
+.pop{border:3px solid #D4AF37}
+.footer{text-align:center;padding:30px;color:#94a3b8;font-size:13px}
+img{max-width:100%;border-radius:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>TeamShotx <br><span>AI Corporate Headshots</span><br>For Your Whole Team</h1>
+<p>Selfie Upload Karo. Fortune 500 Style Headshot Pao.<br>Fortune 500 Trusted • SOC2 • GDPR Compliant</p>
+<a class="btn" href="#upload">Upload Selfie - Start Now</a>
+<a class="btn btn2" href="#pricing">See Pricing</a>
+<p style="margin-top:15px">⭐ 4.9/5 | 12,000+ Teams | 12 Hour Delivery</p>
+</div>
+
+<div class="box" id="upload">
+<h2>📸 Step 1 - Selfie Upload Karo</h2>
+<p>Apni selfie select karo, preview dekho:</p>
+<input type="file" accept="image/*" onchange="show(event)">
+<img id="preview" style="display:none">
+<p id="msg" style="margin-top:10px;color:green;font-weight:bold"></p>
+</div>
+
+<div class="box">
+<h2>✨ AI Magic Retouch - Demo</h2>
+<p>Skin Smoothing</p><input type="range" min="0" max="100" value="60">
+<p>Teeth Whiten</p><input type="range" min="0" max="100" value="40">
+<p>Eye Brightness</p><input type="range" min="0" max="100" value="50">
+<p style="font-size:13px;color:#666">Payment ke baad Watermark hat jayega + 8K Download unlock hoga.</p>
+</div>
+
+<div class="pricing" id="pricing">
+<div class="card">
+<h3>Starter</h3><div class="price">$399</div><p>10 Members</p><p>8 Variations Each</p><p>48 Hour Delivery</p><br>
+<a class="btn" href="#">Buy Starter</a>
+</div>
+<div class="card pop">
+<h3>Growth ⭐ Most Popular</h3><div class="price">$999</div><p>25 Members</p><p>8 Variations Each</p><p>24 Hour Delivery</p><p>Legal Pack PDF</p><br>
+<a class="btn" href="#">Buy Growth</a>
+</div>
+<div class="card">
+<h3>Enterprise</h3><div class="price">$1999</div><p>Unlimited Members</p><p>Dedicated Manager: Sarah</p><p>12 Hour Delivery</p><p>API + Legal Pack + Brand Score</p><br>
+<a class="btn" href="#">Buy Enterprise</a>
+</div>
+</div>
+
+<div class="box">
+<h2>🏢 Enterprise Features</h2>
+<p>✅ Invite Team by Email - 50 logo ko 1 click me invite</p>
+<p>✅ Legal Pack PDF - Commercial License + Model Release</p>
+<p>✅ Brand Consistency Score: 100%</p>
+<p>✅ Version Control V1, V2, V3</p>
+<p>✅ HRMS Connect - BambooHR, Workday</p>
+<p>✅ Team Analytics - LinkedIn Views +340%</p>
+</div>
+
+<div class="footer">© 2026 TeamShotx - Made for HR Teams<br>Brand Consistency Score: 100% • Priority SLA Dashboard Active</div>
+
+<script>
+function show(e){
+var r=new FileReader();
+r.onload=function(){var i=document.getElementById('preview');i.src=r.result;i.style.display='block';document.getElementById('msg').innerText='Selfie Upload Ho Gayi! Ab Pricing se Plan Select Karo.'}
+r.readAsDataURL(e.target.files[0]);
+}
+</script>
+</body>
+</html>
