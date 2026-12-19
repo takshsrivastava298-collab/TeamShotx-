@@ -86,4 +86,16 @@ r.readAsDataURL(e.target.files[0]);
 }
 </script>
 </body>
+  <script>
+const links = {
+  starter: "https://test.checkout.dodopayments.com/buy/pdt_0NuP548thu3eqMUyg4A31?quantity=1",
+  growth: "https://test.checkout.dodopayments.com/buy/pdt_0NuP84QRyOgwo4wBh4JHG?quantity=1",
+  enterprise: "https://test.checkout.dodopayments.com/buy/pdt_0NuPCRNzMT0wldj5tfuEp?quantity=1"
+};
+document.querySelectorAll('a.btn').forEach(a => {
+  if (a.innerText.includes('Starter')) a.href = links.starter;
+  if (a.innerText.includes('Growth')) a.href = links.growth;
+  if (a.innerText.includes('Enterprise')) a.href = links.enterprise;
+});
+  </script>
 </html>
