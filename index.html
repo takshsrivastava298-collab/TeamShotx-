@@ -34,7 +34,6 @@ img{max-width:100%;border-radius:12px;margin-top:10px}
 <a class="btn btn2" href="#pricing">See Pricing</a>
 <p style="margin-top:15px">⭐ 4.9/5 | 12,000+ Teams | 12 Hour Delivery</p>
 </div>
-
 <div class="box" id="upload">
 <h2>📸 Step 1 - Selfie Upload Karo</h2>
 <p>Apni selfie select karo, preview dekho:</p>
@@ -42,7 +41,6 @@ img{max-width:100%;border-radius:12px;margin-top:10px}
 <img id="preview" style="display:none">
 <p id="msg" style="margin-top:10px;color:green;font-weight:bold"></p>
 </div>
-
 <div class="box">
 <h2>✨ AI Magic Retouch - Demo</h2>
 <p>Skin Smoothing</p><input type="range" min="0" max="100" value="60">
@@ -50,22 +48,20 @@ img{max-width:100%;border-radius:12px;margin-top:10px}
 <p>Eye Brightness</p><input type="range" min="0" max="100" value="50">
 <p style="font-size:13px;color:#666">Payment ke baad Watermark hat jayega + 8K Download unlock hoga.</p>
 </div>
-
 <div class="pricing" id="pricing">
 <div class="card">
-<h3>Starter</h3><div class="price">$399</div><p>10 Members</p><p>8 Variations Each</p><p>48 Hour Delivery</p><br>
-<a class="btn" href="#">Buy Starter</a>
+<h3>Starter</h3><div class="price">$399</div><p>5 Headshots</p><p>8 Variations Each</p><p>48 Hour Delivery</p><br>
+<a class="btn" href="https://test.checkout.dodopayments.com/buy/pdt_0NuP548thu3eqMUyg4A31?quantity=1">Buy Starter</a>
 </div>
 <div class="card pop">
-<h3>Growth ⭐ Most Popular</h3><div class="price">$999</div><p>25 Members</p><p>8 Variations Each</p><p>24 Hour Delivery</p><p>Legal Pack PDF</p><br>
-<a class="btn" href="#">Buy Growth</a>
+<h3>Growth ⭐ Most Popular</h3><div class="price">$999</div><p>15 Headshots</p><p>8 Variations Each</p><p>24 Hour Delivery</p><p>Legal Pack PDF</p><br>
+<a class="btn" href="https://test.checkout.dodopayments.com/buy/pdt_0NuP84QRyOgwo4wBh4JHG?quantity=1">Buy Growth</a>
 </div>
 <div class="card">
-<h3>Enterprise</h3><div class="price">$1999</div><p>Unlimited Members</p><p>Dedicated Manager: Sarah</p><p>12 Hour Delivery</p><p>API + Legal Pack + Brand Score</p><br>
-<a class="btn" href="#">Buy Enterprise</a>
+<h3>Enterprise</h3><div class="price">$1999</div><p>40 Headshots</p><p>Dedicated Manager: Sarah</p><p>12 Hour Delivery</p><p>API + Legal Pack + Brand Score</p><br>
+<a class="btn" href="https://test.checkout.dodopayments.com/buy/pdt_0NuPCRNzMT0wldj5tfuEp?quantity=1">Buy Enterprise</a>
 </div>
 </div>
-
 <div class="box">
 <h2>🏢 Enterprise Features</h2>
 <p>✅ Invite Team by Email - 50 logo ko 1 click me invite</p>
@@ -75,9 +71,7 @@ img{max-width:100%;border-radius:12px;margin-top:10px}
 <p>✅ HRMS Connect - BambooHR, Workday</p>
 <p>✅ Team Analytics - LinkedIn Views +340%</p>
 </div>
-
 <div class="footer">© 2026 TeamShotx - Made for HR Teams<br>Brand Consistency Score: 100% • Priority SLA Dashboard Active</div>
-
 <script>
 function show(e){
 var r=new FileReader();
@@ -86,16 +80,4 @@ r.readAsDataURL(e.target.files[0]);
 }
 </script>
 </body>
-  <script>
-const links = {
-  starter: "https://test.checkout.dodopayments.com/buy/pdt_0NuP548thu3eqMUyg4A31?quantity=1",
-  growth: "https://test.checkout.dodopayments.com/buy/pdt_0NuP84QRyOgwo4wBh4JHG?quantity=1",
-  enterprise: "https://test.checkout.dodopayments.com/buy/pdt_0NuPCRNzMT0wldj5tfuEp?quantity=1"
-};
-document.querySelectorAll('a.btn').forEach(a => {
-  if (a.innerText.includes('Starter')) a.href = links.starter;
-  if (a.innerText.includes('Growth')) a.href = links.growth;
-  if (a.innerText.includes('Enterprise')) a.href = links.enterprise;
-});
-  </script>
 </html>
