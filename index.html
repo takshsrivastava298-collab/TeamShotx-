@@ -3,100 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TeamShotx - AI Corporate Headshots for Teams</title>
+<title>TeamShotx - AI Corporate Headshots</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0A1628;color:white}
-.top{text-align:center;padding:50px 20px}
-.top h1{font-size:38px;line-height:1.2}
-.top h1 span{color:#D4AF37}
-.top p{margin:18px 0;color:#cbd5e1;font-size:17px}
-.btn{display:inline-block;background:#D4AF37;color:#0A1628;padding:14px 28px;border-radius:30px;font-weight:bold;text-decoration:none;margin:8px}
-.btn2{background:white;color:#0A1628}
-.box{background:white;color:#0A1628;border-radius:20px;padding:25px;margin:20px}
-.box h2{margin-bottom:10px}
-input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
-.pricing{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;padding:20px}
-.card{background:white;color:#0A1628;border-radius:20px;padding:25px;width:300px;text-align:center}
-.card h3{font-size:22px}
-.card .price{font-size:36px;font-weight:bold;margin:12px 0}
-.card p{color:#555;margin:6px 0}
-.pop{border:3px solid #D4AF37}
-.footer{text-align:center;padding:30px;color:#94a3b8;font-size:13px}
-img{max-width:100%;border-radius:12px;margin-top:10px}
+*{font-family:'Inter',Arial,sans-serif;box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#0f172a}
+header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:60px 20px;text-align:center}
+header h1{font-size:52px;margin:0;letter-spacing:-1px}
+header h1 span{color:#facc15}
+header p{color:#cbd5e1;font-size:18px;max-width:650px;margin:12px auto}
+.badge{background:rgba(255,255,255,.12);display:inline-block;padding:7px 16px;border-radius:20px;font-size:13px;margin:10px 0}
+.btn{background:#facc15;color:#111;padding:15px 30px;border:none;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
+.btn2{background:transparent;color:#fff;padding:14px 26px;border:1px solid #fff;border-radius:12px;font-size:16px;cursor:pointer;margin-left:10px}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+.card{background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.07);margin-top:-30px;text-align:center}
+input{margin:15px 0}
+img{max-width:100%;border-radius:14px;margin-top:12px}
+#status{margin:12px 0;font-weight:600}
+.features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:25px 0}
+.feat{background:#fff;padding:20px;border-radius:16px;text-align:center;font-weight:600}
+.pricing{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:20px 0}
+.price{background:#fff;padding:26px;border-radius:20px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.06)}
+.price.pop{border:3px solid #facc15;transform:scale(1.03)}
+.price h2{font-size:36px;margin:10px 0}
+footer{text-align:center;padding:25px;color:#64748b;font-size:14px}
+@media(max-width:700px){.features,.pricing{grid-template-columns:1fr} header h1{font-size:36px}}
 </style>
 </head>
 <body>
-<div class="top">
-<h1>TeamShotx <br><span>AI Corporate Headshots</span><br>For Your Whole Team</h1>
-<p>Selfie Upload Karo. Fortune 500 Style Headshot Pao.<br>Fortune 500 Trusted • SOC2 • GDPR Compliant</p>
-<a class="btn" href="#upload">Upload Selfie - Start Now</a>
-<a class="btn btn2" href="#pricing">See Pricing</a>
-<p style="margin-top:15px">⭐ 4.9/5 | 12,000+ Teams | 12 Hour Delivery</p>
-</div>
-<div class="box" id="upload">
-<h2>📸 Step 1 - Selfie Upload Karo</h2>
-<p>Apni selfie select karo, preview dekho:</p>
-<input type="file" accept="image/*" onchange="show(event)">
+<header>
+<div class="badge">TRUSTED BY 12,000+ TEAMS • SOC2 • GDPR COMPLIANT</div>
+<h1>TeamShotx<span>.</span></h1>
+<h2 style="font-size:32px;margin:10px 0">AI Corporate Headshots<br>For Your Whole Team</h2>
+<p>Upload a selfie. Get a Fortune 500 style studio headshot in seconds. No photographer. No studio. No waiting.</p>
+<br>
+<a href="#upload"><button class="btn">Upload Selfie - Start Now</button></a>
+<a href="#pricing"><button class="btn2">See Pricing</button></a>
+<p style="margin-top:20px">⭐ 4.9/5 &nbsp;|&nbsp; 12,000+ Teams &nbsp;|&nbsp; 12 Hour Delivery</p>
+</header>
+
+<div class="wrap">
+<div class="card" id="upload">
+<h2>📸 Step 1 - Upload Your Selfie</h2>
+<p style="color:#64748b">Select a clear front-facing selfie. Good lighting gives the best result.</p>
+<input type="file" id="fileInput" accept="image/*"><br>
 <img id="preview" style="display:none">
-<p id="msg" style="margin-top:10px;color:green;font-weight:bold"></p>
+<br><br>
+<button class="btn" onclick="generate()">Generate Headshot</button>
+<p id="status"></p>
+<img id="resultImg" style="display:none">
+<br>
+<a id="downloadBtn" style="display:none" download="headshot.jpg"><button class="btn">Download Headshot</button></a>
 </div>
-<div class="box">
-<h2>✨ AI Magic Retouch - Demo</h2>
-<p>Skin Smoothing</p><input type="range" min="0" max="100" value="60">
-<p>Teeth Whiten</p><input type="range" min="0" max="100" value="40">
-<p>Eye Brightness</p><input type="range" min="0" max="100" value="50">
-<p style="font-size:13px;color:#666">Payment ke baad Watermark hat jayega + 8K Download unlock hoga.</p>
+
+<div class="features">
+<div class="feat">✨ Skin Retouch<br><span style="font-weight:400;color:#64748b;font-size:14px">Natural, studio smooth skin</span></div>
+<div class="feat">😁 Teeth Whitening<br><span style="font-weight:400;color:#64748b;font-size:14px">Bright confident smile</span></div>
+<div class="feat">👁️ Eye Enhancement<br><span style="font-weight:400;color:#64748b;font-size:14px">Sharp, bright eyes</span></div>
 </div>
-<div class="pricing" id="pricing">
+<p style="text-align:center;color:#64748b">Studio Quality Retouch Included • 8K Download Unlocked After Payment</p>
+
+<h2 id="pricing" style="text-align:center;margin-top:40px">Simple Pricing</h2>
+<div class="pricing">
+<div class="price"><b>STARTER</b><h2>$399</h2><p>5 Headshots<br>8 Variations Each<br>48 Hour Delivery</p><button class="btn" onclick="alert('Checkout coming soon. Please contact us to order.')">Buy Starter</button></div>
+<div class="price pop"><b>GROWTH ⭐ MOST POPULAR</b><h2>$999</h2><p>15 Headshots<br>8 Variations Each<br>24 Hour Delivery<br>Legal Pack PDF</p><button class="btn" onclick="alert('Checkout coming soon. Please contact us to order.')">Buy Growth</button></div>
+<div class="price"><b>ENTERPRISE</b><h2>$1999</h2><p>40 Headshots<br>Dedicated Manager: Sarah<br>12 Hour Delivery<br>API + Legal Pack + Brand Score</p><button class="btn" onclick="alert('Checkout coming soon. Please contact us to order.')">Buy Enterprise</button></div>
+</div>
+
 <div class="card">
-<h3>Starter</h3><div class="price">$399</div><p>5 Headshots</p><p>8 Variations Each</p><p>48 Hour Delivery</p><br>
-<a class="btn" href="https://test.checkout.dodopayments.com/buy/pdt_0NuP548thu3eqMUyg4A31?quantity=1">Buy Starter</a>
-</div>
-<div class="card pop">
-<h3>Growth ⭐ Most Popular</h3><div class="price">$999</div><p>15 Headshots</p><p>8 Variations Each</p><p>24 Hour Delivery</p><p>Legal Pack PDF</p><br>
-<a class="btn" href="https://test.checkout.dodopayments.com/buy/pdt_0NuP84QRyOgwo4wBh4JHG?quantity=1">Buy Growth</a>
-</div>
-<div class="card">
-<h3>Enterprise</h3><div class="price">$1999</div><p>40 Headshots</p><p>Dedicated Manager: Sarah</p><p>12 Hour Delivery</p><p>API + Legal Pack + Brand Score</p><br>
-<a class="btn" href="https://test.checkout.dodopayments.com/buy/pdt_0NuPCRNzMT0wldj5tfuEp?quantity=1">Buy Enterprise</a>
-</div>
-</div>
-<div class="box">
 <h2>🏢 Enterprise Features</h2>
-<p>✅ Invite Team by Email - 50 logo ko 1 click me invite</p>
+<p>✅ Invite Team by Email - Invite 50 people in 1 click</p>
 <p>✅ Legal Pack PDF - Commercial License + Model Release</p>
 <p>✅ Brand Consistency Score: 100%</p>
 <p>✅ Version Control V1, V2, V3</p>
 <p>✅ HRMS Connect - BambooHR, Workday</p>
 <p>✅ Team Analytics - LinkedIn Views +340%</p>
 </div>
-<div class="footer">© 2026 TeamShotx - Made for HR Teams<br>Brand Consistency Score: 100% • Priority SLA Dashboard Active</div>
+</div>
+
+<footer>© 2026 TeamShotx - Made for HR Teams<br>Brand Consistency Score: 100% • Priority SLA Dashboard Active</footer>
+
 <script>
-async function show(e){
-  var file = e.target.files[0];
+let base64Image = "";
+document.getElementById('fileInput').addEventListener('change', function(e){
+  const file = e.target.files[0];
   if(!file) return;
-  var r = new FileReader();
-  r.onload = async function(){
-    document.getElementById('preview').src = r.result;
-    document.getElementById('preview').style.display = 'block';
-    document.getElementById('msg').innerText = 'AI headshot ban raha hai... 15 sec ruko...';
-    var base64 = r.result.split(',')[1];
-    var res = await fetch('/api/generate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: base64 })
-    });
-    var data = await res.json();
-    if(data.result){
-      document.getElementById('preview').src = data.result;
-      document.getElementById('msg').innerText = 'Ho gaya! Tumhara AI Headshot ready hai.';
-    } else {
-      document.getElementById('msg').innerText = 'Error: ' + (data.error || 'Try again');
-    }
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement('canvas');
+      const max = 1024;
+      let w = img.width, h = img.height;
+      if(w > max){ h = h * max / w; w = max; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const compressed = canvas.toDataURL('image/jpeg', 0.8);
+      document.getElementById('preview').src = compressed;
+      document.getElementById('preview').style.display = 'block';
+      base64Image = compressed.split(',')[1];
+    };
+    img.src = ev.target.result;
   };
-  r.readAsDataURL(file);
-  }
+  reader.readAsDataURL(file);
+});
+async function generate(){
+  if(!base64Image){ alert('Please select a selfie first'); return; }
+  document.getElementById('status').innerText = 'Generating your headshot... Please wait 20 seconds...';
+  try{
+    const res = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ image: base64Image }) });
+    const data = await res.json();
+    if(data.result){
+      document.getElementById('resultImg').src = data.result;
+      document.getElementById('resultImg').style.display = 'block';
+      document.getElementById('downloadBtn').href = data.result;
+      document.getElementById('downloadBtn').style.display = 'inline-block';
+      document.getElementById('status').innerText = 'Your headshot is ready!';
+    } else {
+      document.getElementById('status').innerText = 'Error: ' + (data.error || 'Something went wrong');
+    }
+  } catch(e){ document.getElementById('status').innerText = 'Error: ' + e.message; }
+}
 </script>
 </body>
 </html>
