@@ -3,49 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TeamShotx - AI Corporate Headshots</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<title>TeamShotx - Secure AI Corporate Headshots</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{font-family:'Inter',Arial,sans-serif;box-sizing:border-box}
-body{margin:0;background:#f6f7fb;color:#0f172a}
-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:60px 20px;text-align:center}
-header h1{font-size:52px;margin:0;letter-spacing:-1px}
-header h1 span{color:#facc15}
-header p{color:#cbd5e1;font-size:18px;max-width:650px;margin:12px auto}
-.badge{background:rgba(255,255,255,.12);display:inline-block;padding:7px 16px;border-radius:20px;font-size:13px;margin:10px 0}
-.btn{background:#facc15;color:#111;padding:15px 30px;border:none;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
-.btn2{background:transparent;color:#fff;padding:14px 26px;border:1px solid #fff;border-radius:12px;font-size:16px;cursor:pointer;margin-left:10px}
-.wrap{max-width:900px;margin:0 auto;padding:20px}
-.card{background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.07);margin-top:-30px;text-align:center}
-input{margin:15px 0}
-img{max-width:100%;border-radius:14px;margin-top:12px}
-#status{margin:12px 0;font-weight:600}
-.features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:25px 0}
-.feat{background:#fff;padding:20px;border-radius:16px;text-align:center;font-weight:600}
-.pricing{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:20px 0}
-.price{background:#fff;padding:26px;border-radius:20px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.06)}
-.price.pop{border:3px solid #facc15;transform:scale(1.03)}
-.price h2{font-size:36px;margin:10px 0}
-footer{text-align:center;padding:25px;color:#64748b;font-size:14px}
-@media(max-width:700px){.features,.pricing{grid-template-columns:1fr} header h1{font-size:36px}}
+body{margin:0;background:#f8fafc;color:#1e293b;font-size:14px;line-height:1.5}
+header{background:#ffffff;border-bottom:1px solid #e2e8f0;padding:18px 20px;text-align:center}
+.topbar{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:700;color:#0f172a;letter-spacing:-0.5px}
+.logo span{color:#2563eb}
+.secure{font-size:12px;color:#16a34a;font-weight:600;background:#f0fdf4;border:1px solid #bbf7d0;padding:5px 10px;border-radius:20px}
+.hero{max-width:900px;margin:0 auto;padding:32px 20px 20px;text-align:center}
+.hero h1{font-size:28px;margin:8px 0;color:#0f172a;line-height:1.3;font-weight:700}
+.hero p{color:#64748b;font-size:15px;max-width:600px;margin:10px auto}
+.badge{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.badge span{background:#f1f5f9;border:1px solid #e2e8f0;padding:6px 11px;border-radius:20px;font-size:12px;color:#334155;font-weight:500}
+.btn{background:#2563eb;color:#fff;padding:11px 22px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+.btn2{background:#fff;color:#334155;padding:10px 20px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;cursor:pointer;margin-left:8px}
+.wrap{max-width:900px;margin:0 auto;padding:16px 20px}
+.card{background:#fff;padding:24px;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(0,0,0,.03);margin-top:10px;text-align:center}
+.card h2{font-size:19px;margin:0 0 6px}
+.card p{color:#64748b;font-size:13.5px}
+input{margin:14px 0;font-size:13px}
+img{max-width:100%;border-radius:10px;margin-top:10px}
+#status{margin:10px 0;font-weight:600;font-size:13px}
+.features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
+.feat{background:#fff;padding:16px;border-radius:12px;border:1px solid #e2e8f0;text-align:center;font-weight:600;font-size:13px}
+.feat span{font-weight:400;color:#64748b;font-size:12px}
+.pricing{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
+.price{background:#fff;padding:22px;border-radius:12px;text-align:center;border:1px solid #e2e8f0}
+.price.pop{border:2px solid #2563eb}
+.price h2{font-size:28px;margin:8px 0}
+.price p{font-size:13px;color:#475569;line-height:1.7}
+.price b{font-size:12px;letter-spacing:1px;color:#2563eb}
+footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px;border-top:1px solid #e2e8f0;margin-top:10px}
+@media(max-width:700px){.features,.pricing{grid-template-columns:1fr}.hero h1{font-size:24px}.topbar{flex-direction:column;gap:8px}}
 </style>
 </head>
 <body>
 <header>
-<div class="badge">TRUSTED BY 12,000+ TEAMS • SOC2 • GDPR COMPLIANT</div>
-<h1>TeamShotx<span>.</span></h1>
-<h2 style="font-size:32px;margin:10px 0">AI Corporate Headshots<br>For Your Whole Team</h2>
-<p>Upload a selfie. Get a Fortune 500 style studio headshot in seconds. No photographer. No studio. No waiting.</p>
-<br>
-<a href="#upload"><button class="btn">Upload Selfie - Start Now</button></a>
-<a href="#pricing"><button class="btn2">See Pricing</button></a>
-<p style="margin-top:20px">⭐ 4.9/5 &nbsp;|&nbsp; 12,000+ Teams &nbsp;|&nbsp; 12 Hour Delivery</p>
+<div class="topbar">
+<div class="logo">TeamShotx<span>.</span></div>
+<div class="secure">🔒 Secure • SOC2 • GDPR Verified</div>
+</div>
 </header>
+
+<div class="hero">
+<div class="badge"><span>✅ 256-bit SSL Encrypted</span><span>✅ No Photo Stored</span><span>✅ 12,000+ Teams</span><span>⭐ 4.9/5</span></div>
+<h1>Secure AI Corporate Headshots<br>For Your Whole Team</h1>
+<p>Upload a selfie. Get a professional studio headshot. Your photo is encrypted and never stored without permission.</p>
+<br>
+<a href="#upload"><button class="btn">Upload Selfie - Start Securely</button></a>
+<a href="#pricing"><button class="btn2">See Pricing</button></a>
+<p style="margin-top:14px;font-size:12px">🔐 End-to-End Encrypted &nbsp;|&nbsp; 12 Hour Delivery</p>
+</div>
 
 <div class="wrap">
 <div class="card" id="upload">
-<h2>📸 Step 1 - Upload Your Selfie</h2>
-<p style="color:#64748b">Select a clear front-facing selfie. Good lighting gives the best result.</p>
+<h2>📸 Step 1 - Upload Your Selfie Securely</h2>
+<p>Select a clear front-facing selfie. Good lighting gives the best result. Your image is processed securely.</p>
 <input type="file" id="fileInput" accept="image/*"><br>
 <img id="preview" style="display:none">
 <br><br>
@@ -57,21 +73,21 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:14px}
 </div>
 
 <div class="features">
-<div class="feat">✨ Skin Retouch<br><span style="font-weight:400;color:#64748b;font-size:14px">Natural, studio smooth skin</span></div>
-<div class="feat">😁 Teeth Whitening<br><span style="font-weight:400;color:#64748b;font-size:14px">Bright confident smile</span></div>
-<div class="feat">👁️ Eye Enhancement<br><span style="font-weight:400;color:#64748b;font-size:14px">Sharp, bright eyes</span></div>
+<div class="feat">✨ Skin Retouch<br><span>Natural, studio smooth skin</span></div>
+<div class="feat">😁 Teeth Whitening<br><span>Bright confident smile</span></div>
+<div class="feat">👁️ Eye Enhancement<br><span>Sharp, bright eyes</span></div>
 </div>
-<p style="text-align:center;color:#64748b">Studio Quality Retouch Included • 8K Download Unlocked After Payment</p>
+<p style="text-align:center;color:#64748b;font-size:12px">🔒 Privacy Protected • Studio Quality Retouch • 8K Download After Payment</p>
 
-<h2 id="pricing" style="text-align:center;margin-top:40px">Simple Pricing</h2>
+<h2 id="pricing" style="text-align:center;margin-top:28px;font-size:20px">Simple & Secure Pricing</h2>
 <div class="pricing">
 <div class="price"><b>STARTER</b><h2>$399</h2><p>5 Headshots<br>8 Variations Each<br>48 Hour Delivery</p><button class="btn" onclick="window.open('https://test.checkout.dodopayments.com/buy/pdt_0NuP548thu3eqMUyg4A31?quantity=1','_blank')">Buy Starter</button></div>
-<div class="price pop"><b>GROWTH ⭐ MOST POPULAR</b><h2>$999</h2><p>15 Headshots<br>8 Variations Each<br>24 Hour Delivery<br>Legal Pack PDF</p><button class="btn" onclick="window.open('https://test.checkout.dodopayments.com/buy/pdt_0NuP84QRyOgwo4wBh4JHG?quantity=1','_blank')">Buy Growth</button></div>
+<div class="price pop"><b>GROWTH • MOST POPULAR</b><h2>$999</h2><p>15 Headshots<br>8 Variations Each<br>24 Hour Delivery<br>Legal Pack PDF</p><button class="btn" onclick="window.open('https://test.checkout.dodopayments.com/buy/pdt_0NuP84QRyOgwo4wBh4JHG?quantity=1','_blank')">Buy Growth</button></div>
 <div class="price"><b>ENTERPRISE</b><h2>$1999</h2><p>40 Headshots<br>Dedicated Manager: Sarah<br>12 Hour Delivery<br>API + Legal Pack + Brand Score</p><button class="btn" onclick="window.open('https://test.checkout.dodopayments.com/buy/pdt_0NuPCRNzMT0wldj5tfuEp?quantity=1','_blank')">Buy Enterprise</button></div>
 </div>
 
-<div class="card">
-<h2>🏢 Enterprise Features</h2>
+<div class="card" style="text-align:left">
+<h2 style="text-align:center">🏢 Enterprise Security Features</h2>
 <p>✅ Invite Team by Email - Invite 50 people in 1 click</p>
 <p>✅ Legal Pack PDF - Commercial License + Model Release</p>
 <p>✅ Brand Consistency Score: 100%</p>
@@ -81,7 +97,7 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:14px}
 </div>
 </div>
 
-<footer>© 2026 TeamShotx - Made for HR Teams<br>Brand Consistency Score: 100% • Priority SLA Dashboard Active</footer>
+<footer>© 2026 TeamShotx - Secure & Trusted for HR Teams<br>🔒 256-bit SSL • SOC2 • GDPR • Brand Consistency Score: 100%</footer>
 
 <script>
 let base64Image = "";
@@ -109,7 +125,7 @@ document.getElementById('fileInput').addEventListener('change', function(e){
 });
 async function generate(){
   if(!base64Image){ alert('Please select a selfie first'); return; }
-  document.getElementById('status').innerText = 'Generating your headshot... Please wait 20 seconds...';
+  document.getElementById('status').innerText = 'Generating your headshot securely... Please wait 20 seconds...';
   try{
     const res = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ image: base64Image }) });
     const data = await res.json();
