@@ -7,19 +7,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{font-family:'Inter',Arial,sans-serif;box-sizing:border-box}
-body{margin:0;background:#050810;color:#e2e8f0;font-size:14px;line-height:1.5;overflow-x:hidden}
-header{background:rgba(5,8,16,.9);border-bottom:1px solid #1e293b;padding:16px 20px;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+body{margin:0;background:#020617;color:#e2e8f0;font-size:14px;line-height:1.5;overflow-x:hidden}
+header{background:rgba(2,6,23,.85);border-bottom:1px solid #1e293b;padding:16px 20px;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
 .topbar{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:20px;font-weight:800;color:#fff}
-.logo span{color:#facc15}
+.logo span{color:#38bdf8}
 .secure{font-size:12px;color:#4ade80;font-weight:600;background:#052e16;border:1px solid #14532d;padding:5px 10px;border-radius:20px}
 .hero{max-width:900px;margin:0 auto;padding:38px 20px 20px;text-align:center;position:relative;z-index:2}
 .hero h1{font-size:28px;margin:10px 0;color:#fff;line-height:1.3;font-weight:800}
-.hero h1 span{color:#facc15;text-shadow:0 0 20px rgba(250,204,21,.7)}
+.hero h1 span{color:#38bdf8;text-shadow:0 0 25px rgba(56,189,248,.8)}
 .hero p{color:#94a3b8;font-size:15px;max-width:600px;margin:10px auto}
 .badge{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .badge span{background:#0f172a;border:1px solid #334155;padding:6px 11px;border-radius:20px;font-size:12px;color:#cbd5e1;font-weight:500}
-.btn{background:#facc15;color:#000;padding:11px 24px;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 0 20px rgba(250,204,21,.5)}
+.btn{background:#38bdf8;color:#000;padding:11px 24px;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 0 22px rgba(56,189,248,.5)}
 .btn2{background:transparent;color:#fff;padding:10px 20px;border:1px solid #475569;border-radius:8px;font-size:14px;cursor:pointer;margin-left:8px}
 .wrap{max-width:900px;margin:0 auto;padding:16px 20px;position:relative;z-index:2}
 .card{background:#0f172a;padding:24px;border-radius:14px;border:1px solid #1e293b;margin-top:10px;text-align:center}
@@ -27,37 +27,34 @@ header{background:rgba(5,8,16,.9);border-bottom:1px solid #1e293b;padding:16px 2
 .card p{color:#94a3b8;font-size:13.5px}
 input{margin:14px 0;font-size:13px;color:#fff}
 img{max-width:100%;border-radius:10px;margin-top:10px}
-#status{margin:10px 0;font-weight:600;font-size:13px;color:#facc15}
+#status{margin:10px 0;font-weight:600;font-size:13px;color:#38bdf8}
 .features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
 .feat{background:#0f172a;padding:16px;border-radius:12px;border:1px solid #1e293b;text-align:center;font-weight:600;font-size:13px;color:#fff}
 .feat span{font-weight:400;color:#94a3b8;font-size:12px}
 .pricing{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
 .price{background:#0f172a;padding:22px;border-radius:12px;text-align:center;border:1px solid #1e293b}
-.price.pop{border:2px solid #facc15;box-shadow:0 0 25px rgba(250,204,21,.2)}
+.price.pop{border:2px solid #38bdf8;box-shadow:0 0 25px rgba(56,189,248,.25)}
 .price h2{font-size:28px;margin:8px 0;color:#fff}
 .price p{font-size:13px;color:#94a3b8;line-height:1.7}
-.price b{font-size:12px;letter-spacing:1px;color:#facc15}
+.price b{font-size:12px;letter-spacing:1px;color:#38bdf8}
 footer{text-align:center;padding:20px;color:#64748b;font-size:12px;border-top:1px solid #1e293b;margin-top:10px;position:relative;z-index:2}
 
-/* CONTINUOUS LIGHTNING STORM */
+/* RAILGUARD STYLE - REAL LIGHTNING */
 .storm{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash 4s infinite}
-@keyframes flash{0%,92%,100%{opacity:0}93%{opacity:.12}94%{opacity:0}95%{opacity:.18}96%{opacity:0}}
-.bolt{position:absolute;top:-80px;font-size:38px;filter:drop-shadow(0 0 12px #facc15);animation:fall linear infinite}
-.b1{left:8%;animation-duration:2.2s;animation-delay:0s}
-.b2{left:28%;animation-duration:3s;animation-delay:0.8s;font-size:28px}
-.b3{left:52%;animation-duration:2.5s;animation-delay:0.3s}
-.b4{left:72%;animation-duration:3.4s;animation-delay:1.2s;font-size:30px}
-.b5{left:88%;animation-duration:2.8s;animation-delay:0.6s}
-.b6{left:18%;animation-duration:3.8s;animation-delay:1.6s;font-size:24px}
-.b7{left:62%;animation-duration:2s;animation-delay:1.9s;font-size:44px}
-@keyframes fall{0%{transform:translateY(-80px) rotate(10deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(110vh) rotate(-10deg);opacity:0}}
-
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.18),transparent 60%);opacity:0;animation:flash 5s infinite}
+@keyframes flash{0%,88%,100%{opacity:0}89%{opacity:1}90%{opacity:.2}91%{opacity:.9}92%{opacity:0}}
+.bolt{position:absolute;top:-10%;width:3px;height:38vh;background:linear-gradient(to bottom,#fff,#38bdf8,transparent);clip-path:polygon(55% 0,100% 0,40% 45%,65% 45%,15% 100%,35% 50%,0 50%);filter:drop-shadow(0 0 10px #38bdf8);opacity:0;animation:strike 4s infinite}
+.b1{left:12%;animation-delay:0s}
+.b2{left:45%;animation-delay:1.3s;height:30vh}
+.b3{left:78%;animation-delay:2.4s;height:42vh}
+.b4{left:28%;animation-delay:3.1s;height:26vh}
+.b5{left:62%;animation-delay:0.7s;height:35vh}
+@keyframes strike{0%,90%,100%{opacity:0}91%{opacity:1}92%{opacity:.2}93%{opacity:1}94%{opacity:0}}
 @media(max-width:700px){.features,.pricing{grid-template-columns:1fr}.hero h1{font-size:24px}.topbar{flex-direction:column;gap:8px}}
 </style>
 </head>
 <body>
-<div class="storm"><div class="flash"></div><div class="bolt b1">⚡</div><div class="bolt b2">⚡</div><div class="bolt b3">⚡</div><div class="bolt b4">⚡</div><div class="bolt b5">⚡</div><div class="bolt b6">⚡</div><div class="bolt b7">⚡</div></div>
+<div class="storm"><div class="flash"></div><div class="bolt b1"></div><div class="bolt b2"></div><div class="bolt b3"></div><div class="bolt b4"></div><div class="bolt b5"></div></div>
 
 <header><div class="topbar"><div class="logo">⚡ TeamShotx<span>.</span></div><div class="secure">🔒 Secure • SOC2 • GDPR Verified</div></div></header>
 
@@ -138,3 +135,4 @@ async function generate(){
 </script>
 </body>
 </html>
+
