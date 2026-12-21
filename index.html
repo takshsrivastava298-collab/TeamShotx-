@@ -73,11 +73,30 @@ img{max-width:100%;border-radius:12px;margin-top:10px}
 </div>
 <div class="footer">© 2026 TeamShotx - Made for HR Teams<br>Brand Consistency Score: 100% • Priority SLA Dashboard Active</div>
 <script>
-function show(e){
-var r=new FileReader();
-r.onload=function(){var i=document.getElementById('preview');i.src=r.result;i.style.display='block';document.getElementById('msg').innerText='Selfie Upload Ho Gayi! Ab Pricing se Plan Select Karo.'}
-r.readAsDataURL(e.target.files[0]);
-}
+async function show(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var r = new FileReader();
+  r.onload = async function(){
+    document.getElementById('preview').src = r.result;
+    document.getElementById('preview').style.display = 'block';
+    document.getElementById('msg').innerText = 'AI headshot ban raha hai... 15 sec ruko...';
+    var base64 = r.result.split(',')[1];
+    var res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: base64 })
+    });
+    var data = await res.json();
+    if(data.result){
+      document.getElementById('preview').src = data.result;
+      document.getElementById('msg').innerText = 'Ho gaya! Tumhara AI Headshot ready hai.';
+    } else {
+      document.getElementById('msg').innerText = 'Error: ' + (data.error || 'Try again');
+    }
+  };
+  r.readAsDataURL(file);
+  }
 </script>
 </body>
 </html>
