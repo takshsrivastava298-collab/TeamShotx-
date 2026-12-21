@@ -5,7 +5,7 @@ export default async function handler(req, res) {
     if (!image) return res.status(400).json({ error: 'No image' });
     const key = process.env.GEMINI_API_KEY;
     if (!key) return res.status(500).json({ error: 'API Key missing in Vercel' });
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-preview-image-generation:generateContent?key=${key}`, {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${key}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
