@@ -9,7 +9,7 @@
 *{font-family:'Inter',Arial,sans-serif;box-sizing:border-box}
 body{margin:0;background:#020617;color:#e2e8f0;font-size:14px;line-height:1.5;overflow-x:hidden}
 #storm{position:fixed;inset:0;z-index:0;pointer-events:none}
-#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:1;transition:opacity .1s}
+#flash{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,rgba(180,220,255,.35),rgba(56,189,248,.12) 40%,transparent 70%);opacity:0;pointer-events:none;z-index:1;transition:opacity .12s}
 header{background:rgba(2,6,23,.85);border-bottom:1px solid #1e293b;padding:16px 20px;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
 .topbar{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:20px;font-weight:800;color:#fff}
@@ -97,35 +97,55 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px;border-top:1p
 <footer>© 2026 TeamShotx ⚡ - Made for HR Teams<br>🔒 256-bit SSL • SOC2 • GDPR • Brand Consistency Score: 100%</footer>
 
 <script>
-// ===== ZABARDAST MOVING LIGHTNING =====
+// ===== VIDEO JAISE BRANCHING LIGHTNING - SIRF YE PART BADLA HAI =====
 const cv=document.getElementById('storm'),ctx=cv.getContext('2d'),flashEl=document.getElementById('flash');
-let W,H,bolts=[];
-function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight} resize(); addEventListener('resize',resize);
-function newBolt(){
-  let x=Math.random()*W, y=-20, pts=[{x,y}], branches=[];
-  let segs=14+Math.floor(Math.random()*10);
-  for(let i=0;i<segs;i++){ x+=(Math.random()-0.5)*90; y+=H/segs*(0.7+Math.random()*0.6); pts.push({x,y});
-    if(Math.random()<0.35){ let bx=x,by=y,bpts=[{x:bx,y:by}]; for(let j=0;j<5;j++){ bx+=(Math.random()-0.5)*110; by+=40+Math.random()*40; bpts.push({x:bx,y:by}) } branches.push(bpts); }
+let W,H; function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight} resize(); addEventListener('resize',resize);
+let bolts=[];
+function makeBranch(x,y,angle,len,width,depth){
+  if(depth<=0||len<8) return [];
+  let segs=[]; let cx=x,cy=y;
+  let n=4+Math.floor(Math.random()*3);
+  for(let i=0;i<n;i++){
+    let nx=cx+Math.cos(angle)*len/n + (Math.random()-0.5)*22;
+    let ny=cy+Math.sin(angle)*len/n + (Math.random()-0.5)*12;
+    segs.push({x1:cx,y1:cy,x2:nx,y2:ny,w:width});
+    // har point se choti branches - video jaisa jaal
+    if(Math.random()<0.55){
+      let a2=angle+(Math.random()<0.5?-1:1)*(0.5+Math.random()*0.9);
+      segs.push(...makeBranch(nx,ny,a2,len*0.45,width*0.55,depth-1));
+    }
+    cx=nx; cy=ny;
   }
-  return {pts,branches,life:1,age:0};
+  return segs;
+}
+function newBolt(){
+  let startX=W*0.15+Math.random()*W*0.7;
+  let segs=makeBranch(startX,-20,Math.PI/2,H*0.85,2.8,4);
+  // side me 2-3 extra bade branches
+  segs.push(...makeBranch(startX, H*0.15, Math.PI/2+0.7, H*0.4, 1.8, 3));
+  segs.push(...makeBranch(startX, H*0.22, Math.PI/2-0.7, H*0.4, 1.8, 3));
+  return {segs, life:1, age:0};
 }
 function drawBolt(b){
-  ctx.save(); ctx.shadowColor='#38bdf8'; ctx.shadowBlur=22; ctx.strokeStyle='rgba(255,255,255,'+b.life+')'; ctx.lineWidth=2.5; ctx.beginPath();
-  b.pts.forEach((p,i)=> i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke();
-  ctx.strokeStyle='rgba(56,189,248,'+(b.life*0.9)+')'; ctx.lineWidth=1.2;
-  b.branches.forEach(br=>{ctx.beginPath(); br.forEach((p,i)=> i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke();});
+  // blue glow layer
+  ctx.save(); ctx.shadowColor='#60a5fa'; ctx.shadowBlur=25;
+  ctx.strokeStyle='rgba(147,197,253,'+(b.life*0.7)+')'; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); b.segs.forEach(s=>{ctx.moveTo(s.x1,s.y1);ctx.lineTo(s.x2,s.y2)}); ctx.stroke();
+  // white core - video jaisa bright white
+  ctx.shadowBlur=12; ctx.strokeStyle='rgba(255,255,255,'+b.life+')'; ctx.lineWidth=1.1;
+  ctx.beginPath(); b.segs.forEach(s=>{ctx.moveTo(s.x1,s.y1);ctx.lineTo(s.x2,s.y2)}); ctx.stroke();
   ctx.restore();
 }
 function loop(){
   ctx.clearRect(0,0,W,H);
-  if(Math.random()<0.045){ bolts.push(newBolt()); flashEl.style.opacity=0.22; setTimeout(()=>flashEl.style.opacity=0,120); if(bolts.length>3) bolts.shift(); }
-  if(Math.random()<0.02){ flashEl.style.opacity=0.12; setTimeout(()=>flashEl.style.opacity=0,80); }
+  // har 1.8 sec me nayi bijli - video jaisa
+  if(Math.random()<0.035){ bolts.push(newBolt()); flashEl.style.opacity=0.35; setTimeout(()=>flashEl.style.opacity=0,150); if(bolts.length>2) bolts.shift(); }
   bolts=bolts.filter(b=>b.life>0);
-  bolts.forEach(b=>{ b.age++; if(b.age>4) b.life-=0.08; if(Math.random()<0.4) b.life=Math.random()*0.6+0.4; drawBolt(b); });
+  bolts.forEach(b=>{ b.age++; if(b.age>6) b.life-=0.07; if(Math.random()<0.5) b.life=Math.random()*0.5+0.5; drawBolt(b); });
   requestAnimationFrame(loop);
 } loop();
 
-// ===== UPLOAD + GENERATE SAME AS BEFORE =====
+// ===== BAAKI SAB SAME HAI =====
 let base64Image = "";
 document.getElementById('fileInput').addEventListener('change', function(e){
   const file = e.target.files[0]; if(!file) return;
