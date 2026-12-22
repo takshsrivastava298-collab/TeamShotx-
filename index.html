@@ -8,6 +8,8 @@
 <style>
 *{font-family:'Inter',Arial,sans-serif;box-sizing:border-box}
 body{margin:0;background:#020617;color:#e2e8f0;font-size:14px;line-height:1.5;overflow-x:hidden}
+#storm{position:fixed;inset:0;z-index:0;pointer-events:none}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:1;transition:opacity .1s}
 header{background:rgba(2,6,23,.85);border-bottom:1px solid #1e293b;padding:16px 20px;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
 .topbar{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:20px;font-weight:800;color:#fff}
@@ -15,46 +17,34 @@ header{background:rgba(2,6,23,.85);border-bottom:1px solid #1e293b;padding:16px 
 .secure{font-size:12px;color:#4ade80;font-weight:600;background:#052e16;border:1px solid #14532d;padding:5px 10px;border-radius:20px}
 .hero{max-width:900px;margin:0 auto;padding:38px 20px 20px;text-align:center;position:relative;z-index:2}
 .hero h1{font-size:28px;margin:10px 0;color:#fff;line-height:1.3;font-weight:800}
-.hero h1 span{color:#38bdf8;text-shadow:0 0 25px rgba(56,189,248,.8)}
+.hero h1 span{color:#38bdf8;text-shadow:0 0 25px rgba(56,189,248,.9)}
 .hero p{color:#94a3b8;font-size:15px;max-width:600px;margin:10px auto}
 .badge{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .badge span{background:#0f172a;border:1px solid #334155;padding:6px 11px;border-radius:20px;font-size:12px;color:#cbd5e1;font-weight:500}
 .btn{background:#38bdf8;color:#000;padding:11px 24px;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 0 22px rgba(56,189,248,.5)}
 .btn2{background:transparent;color:#fff;padding:10px 20px;border:1px solid #475569;border-radius:8px;font-size:14px;cursor:pointer;margin-left:8px}
 .wrap{max-width:900px;margin:0 auto;padding:16px 20px;position:relative;z-index:2}
-.card{background:#0f172a;padding:24px;border-radius:14px;border:1px solid #1e293b;margin-top:10px;text-align:center}
+.card{background:rgba(15,23,42,.92);padding:24px;border-radius:14px;border:1px solid #1e293b;margin-top:10px;text-align:center}
 .card h2{font-size:19px;margin:0 0 6px;color:#fff}
 .card p{color:#94a3b8;font-size:13.5px}
 input{margin:14px 0;font-size:13px;color:#fff}
 img{max-width:100%;border-radius:10px;margin-top:10px}
 #status{margin:10px 0;font-weight:600;font-size:13px;color:#38bdf8}
 .features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
-.feat{background:#0f172a;padding:16px;border-radius:12px;border:1px solid #1e293b;text-align:center;font-weight:600;font-size:13px;color:#fff}
+.feat{background:rgba(15,23,42,.92);padding:16px;border-radius:12px;border:1px solid #1e293b;text-align:center;font-weight:600;font-size:13px;color:#fff}
 .feat span{font-weight:400;color:#94a3b8;font-size:12px}
 .pricing{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
-.price{background:#0f172a;padding:22px;border-radius:12px;text-align:center;border:1px solid #1e293b}
+.price{background:rgba(15,23,42,.92);padding:22px;border-radius:12px;text-align:center;border:1px solid #1e293b}
 .price.pop{border:2px solid #38bdf8;box-shadow:0 0 25px rgba(56,189,248,.25)}
 .price h2{font-size:28px;margin:8px 0;color:#fff}
 .price p{font-size:13px;color:#94a3b8;line-height:1.7}
 .price b{font-size:12px;letter-spacing:1px;color:#38bdf8}
 footer{text-align:center;padding:20px;color:#64748b;font-size:12px;border-top:1px solid #1e293b;margin-top:10px;position:relative;z-index:2}
-
-/* RAILGUARD STYLE - REAL LIGHTNING */
-.storm{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.18),transparent 60%);opacity:0;animation:flash 5s infinite}
-@keyframes flash{0%,88%,100%{opacity:0}89%{opacity:1}90%{opacity:.2}91%{opacity:.9}92%{opacity:0}}
-.bolt{position:absolute;top:-10%;width:3px;height:38vh;background:linear-gradient(to bottom,#fff,#38bdf8,transparent);clip-path:polygon(55% 0,100% 0,40% 45%,65% 45%,15% 100%,35% 50%,0 50%);filter:drop-shadow(0 0 10px #38bdf8);opacity:0;animation:strike 4s infinite}
-.b1{left:12%;animation-delay:0s}
-.b2{left:45%;animation-delay:1.3s;height:30vh}
-.b3{left:78%;animation-delay:2.4s;height:42vh}
-.b4{left:28%;animation-delay:3.1s;height:26vh}
-.b5{left:62%;animation-delay:0.7s;height:35vh}
-@keyframes strike{0%,90%,100%{opacity:0}91%{opacity:1}92%{opacity:.2}93%{opacity:1}94%{opacity:0}}
 @media(max-width:700px){.features,.pricing{grid-template-columns:1fr}.hero h1{font-size:24px}.topbar{flex-direction:column;gap:8px}}
 </style>
 </head>
 <body>
-<div class="storm"><div class="flash"></div><div class="bolt b1"></div><div class="bolt b2"></div><div class="bolt b3"></div><div class="bolt b4"></div><div class="bolt b5"></div></div>
+<canvas id="storm"></canvas><div id="flash"></div>
 
 <header><div class="topbar"><div class="logo">⚡ TeamShotx<span>.</span></div><div class="secure">🔒 Secure • SOC2 • GDPR Verified</div></div></header>
 
@@ -107,6 +97,35 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px;border-top:1p
 <footer>© 2026 TeamShotx ⚡ - Made for HR Teams<br>🔒 256-bit SSL • SOC2 • GDPR • Brand Consistency Score: 100%</footer>
 
 <script>
+// ===== ZABARDAST MOVING LIGHTNING =====
+const cv=document.getElementById('storm'),ctx=cv.getContext('2d'),flashEl=document.getElementById('flash');
+let W,H,bolts=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight} resize(); addEventListener('resize',resize);
+function newBolt(){
+  let x=Math.random()*W, y=-20, pts=[{x,y}], branches=[];
+  let segs=14+Math.floor(Math.random()*10);
+  for(let i=0;i<segs;i++){ x+=(Math.random()-0.5)*90; y+=H/segs*(0.7+Math.random()*0.6); pts.push({x,y});
+    if(Math.random()<0.35){ let bx=x,by=y,bpts=[{x:bx,y:by}]; for(let j=0;j<5;j++){ bx+=(Math.random()-0.5)*110; by+=40+Math.random()*40; bpts.push({x:bx,y:by}) } branches.push(bpts); }
+  }
+  return {pts,branches,life:1,age:0};
+}
+function drawBolt(b){
+  ctx.save(); ctx.shadowColor='#38bdf8'; ctx.shadowBlur=22; ctx.strokeStyle='rgba(255,255,255,'+b.life+')'; ctx.lineWidth=2.5; ctx.beginPath();
+  b.pts.forEach((p,i)=> i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke();
+  ctx.strokeStyle='rgba(56,189,248,'+(b.life*0.9)+')'; ctx.lineWidth=1.2;
+  b.branches.forEach(br=>{ctx.beginPath(); br.forEach((p,i)=> i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke();});
+  ctx.restore();
+}
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  if(Math.random()<0.045){ bolts.push(newBolt()); flashEl.style.opacity=0.22; setTimeout(()=>flashEl.style.opacity=0,120); if(bolts.length>3) bolts.shift(); }
+  if(Math.random()<0.02){ flashEl.style.opacity=0.12; setTimeout(()=>flashEl.style.opacity=0,80); }
+  bolts=bolts.filter(b=>b.life>0);
+  bolts.forEach(b=>{ b.age++; if(b.age>4) b.life-=0.08; if(Math.random()<0.4) b.life=Math.random()*0.6+0.4; drawBolt(b); });
+  requestAnimationFrame(loop);
+} loop();
+
+// ===== UPLOAD + GENERATE SAME AS BEFORE =====
 let base64Image = "";
 document.getElementById('fileInput').addEventListener('change', function(e){
   const file = e.target.files[0]; if(!file) return;
@@ -135,4 +154,3 @@ async function generate(){
 </script>
 </body>
 </html>
-
