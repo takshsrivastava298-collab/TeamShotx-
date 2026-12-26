@@ -19,7 +19,7 @@ export default async function handler(req, res) {
 
     const prompt = `Convert this selfie into a ${styles[style] || styles[1]}. Keep same face, same person, photorealistic, high quality.`;
 
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-preview-image-generation:generateContent?key=${key}`, {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${key}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
